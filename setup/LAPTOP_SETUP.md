@@ -6,7 +6,42 @@ You can work in ENV527 on any of three platforms. The notebooks run the same way
 | --- | --- | --- | --- |
 | 1 | **DEA Sandbox** (Geoscience Australia) | A browser, your CDU email and a mobile phone for SMS login codes | Your main platform |
 | 2 | **Google Colab** | A browser and a Google account | Backup if the DEA Sandbox is unavailable |
-| 3 | **Your own laptop** | Windows 10/11 or macOS, 8 GB RAM or more, about 5 GB free disk space | Optional offline backup |
+| 3 | **Your own laptop** | Windows 10/11 or macOS, 8 GB RAM or more, about 10 GB free disk space | Optional offline backup |
+
+## Laptop requirements
+
+Bring a Windows or Mac laptop. The heavy computing runs in the cloud (DEA Sandbox or Colab), so a modest laptop is enough; more power is needed only for the optional own-laptop install.
+
+**Minimum to take the unit (browser-based: DEA Sandbox or Colab)**
+
+| Component | Minimum | Recommended |
+| --- | --- | --- |
+| Operating system | Windows 11, or a macOS version that still receives browser updates | Up to date |
+| Processor | Any 64-bit dual-core from about the last 6–7 years | Quad-core |
+| Memory (RAM) | 4 GB | 8 GB |
+| Screen | 13-inch, 1366 × 768 | 1920 × 1080, so code and plots fit side by side |
+| Browser | Current Chrome, Edge, Firefox or Safari | Chrome or Edge |
+| Internet | Stable broadband | A reliable connection for streaming imagery |
+| Other | Webcam and microphone (online AT1 supervision and Teams presentations); a mobile phone (DEA Sandbox login codes) | |
+
+**Optional own-laptop install**
+
+| Component | Minimum | Recommended |
+| --- | --- | --- |
+| Operating system | 64-bit Windows 10/11, or macOS (Intel or Apple Silicon) | Windows 11 or recent macOS |
+| Memory (RAM) | 8 GB | 16 GB |
+| Free disk space | 10 GB (environment and course data) | 20 GB, on an SSD |
+| Permissions | Able to install software for your own user account | |
+
+**Good to know**
+
+- **Windows 10:** Microsoft stopped security updates in October 2025. It still runs the browser platforms, but Windows 11 is the safer choice.
+- **iPads and tablets:** Colab and the Sandbox open in a browser, but coding all day without a proper keyboard and screen is hard. A laptop is strongly recommended.
+- **Chromebooks:** these work for the DEA Sandbox and Colab, but not for the own-laptop install.
+- **Work laptops:** these often block software installs or GitHub, so check before the unit starts.
+- **No suitable laptop:** contact the unit coordinator before 8 November to arrange a CDU loan laptop.
+
+---
 
 Whatever you choose, run `00_check_environment.ipynb` before Day 1. If the last cell prints **All checks passed**, you are ready.
 
@@ -102,8 +137,3 @@ JupyterLab opens in your browser. Open `00_check_environment.ipynb` and click **
 | Your work laptop blocks installs | Use the DEA Sandbox or Colab instead. |
 | Downloads fail or are very slow | Try again on CDU Wi-Fi or a faster connection. |
 
----
-
-## No suitable laptop?
-
-You need a laptop with a modern web browser and reliable internet for the DEA Sandbox or Colab. If you don't have one, contact the unit coordinator **before 8 November** to arrange a CDU loan laptop.
