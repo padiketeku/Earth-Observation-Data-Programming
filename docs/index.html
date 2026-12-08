@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENV527 Earth Observation Data Programming – November 2027</title>
+<meta name="description" content="ENV527 at Charles Darwin University: learn Python and cloud-native Earth observation analysis in a 10-day intensive, 8–19 November 2027. No programming experience needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --laterite: #9c4a1a;
+    --spinifex: #c2a83e;
+    --savanna: #3f6b3a;
+    --billabong: #1f5c63;
+    --ash: #2b2622;
+    --ground: #f6f7f5;
+    --line: #d9dbd5;
+    --muted: #5d5751;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ash);
+    font: 400 1.0625rem/1.65 "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  a { color: var(--billabong); text-underline-offset: 0.18em; }
+  a:hover { color: var(--laterite); }
+  :focus-visible { outline: 3px solid var(--spinifex); outline-offset: 3px; }
+
+  h1, h2, h3 {
+    font-family: "Archivo", system-ui, sans-serif;
+    line-height: 1.08;
+    margin: 0 0 0.6em;
+  }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; font-weight: 700; font-stretch: 100%; }
+  p { margin: 0 0 1em; max-width: var(--measure); }
+
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Hero: a strip of 'pixels' that resolves from raw grey into an NDVI-style ramp */
+  .hero { background: var(--ash); color: #f3f1ec; padding: 0 0 3.5rem; overflow: hidden; }
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 2px;
+    height: clamp(150px, 26vw, 280px);
+    margin-bottom: 2.75rem;
+  }
+  .mosaic span { background: #5a554f; transition: background-color 0.9s ease; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7.2vw, 5.6rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    margin-bottom: 0.35em;
+  }
+  .hero .code { display: block; font-size: 0.42em; font-stretch: 100%; font-weight: 600; letter-spacing: 0; color: var(--spinifex); margin-bottom: 0.4em; }
+  .hero .lede { font-size: clamp(1.15rem, 2.1vw, 1.4rem); max-width: 46ch; color: #e6e2da; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.5rem 2.25rem; margin: 1.75rem 0 2rem; padding: 0; list-style: none; }
+  .facts li { border-left: 3px solid var(--spinifex); padding-left: 0.75rem; }
+  .facts strong { display: block; font-family: "Archivo", sans-serif; font-size: 1.25rem; font-stretch: 110%; }
+  .facts span { color: #c9c3b9; font-size: 0.95rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .btn {
+    display: inline-block; padding: 0.8rem 1.25rem; border-radius: 3px;
+    font-weight: 700; text-decoration: none; border: 2px solid var(--spinifex);
+  }
+  .btn.primary { background: var(--spinifex); color: var(--ash); }
+  .btn.primary:hover { background: #d8bf52; color: var(--ash); }
+  .btn.ghost { color: #f3f1ec; }
+  .btn.ghost:hover { background: rgba(194, 168, 62, 0.15); color: #fff; }
+  .draft { margin-top: 2rem; font-size: 0.95rem; color: #bdb6ab; max-width: 70ch; }
+
+  section { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 4rem; }
+  @media (min-width: 880px) { .split { grid-template-columns: 15rem minmax(0, 1fr); } }
+  .split > h2 { position: sticky; top: 1.5rem; align-self: start; }
+
+  .signoff { font-style: italic; color: var(--muted); }
+
+  /* Learning outcomes */
+  .outcomes { list-style: none; margin: 0; padding: 0; max-width: 72ch; }
+  .outcomes li { padding: 1rem 0 1rem 3.2rem; border-top: 1px solid var(--line); position: relative; }
+  .outcomes li::before {
+    content: attr(data-lo); position: absolute; left: 0; top: 1rem;
+    font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 110%; color: var(--billabong);
+  }
+
+  /* Ten-day timeline: the days really are a sequence, so they are numbered */
+  .weeks { display: grid; gap: 2.5rem; }
+  .week h3 { color: var(--laterite); }
+  .days { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  @media (min-width: 760px) { .days { grid-template-columns: repeat(5, 1fr); } }
+  .days li { padding: 1rem 1rem 1.1rem 0; border-top: 4px solid var(--savanna); margin-right: 0.75rem; }
+  .days li.assess { border-top-color: var(--laterite); }
+  .days .d { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.6rem; font-stretch: 115%; line-height: 1; }
+  .days .date { display: block; color: var(--muted); font-size: 0.9rem; margin: 0.2rem 0 0.5rem; }
+  .days .t { font-weight: 700; display: block; line-height: 1.3; margin-bottom: 0.35rem; }
+  .days .x { font-size: 0.95rem; color: var(--muted); line-height: 1.45; }
+  .key { font-size: 0.95rem; color: var(--muted); margin-top: 1.5rem; }
+  .key i { display: inline-block; width: 1.4rem; height: 4px; vertical-align: middle; margin-right: 0.35rem; }
+
+  /* Assessment weights as one bar: parts of a whole */
+  .bar { display: flex; height: 3.25rem; margin: 0.5rem 0 1.75rem; border-radius: 3px; overflow: hidden; max-width: 760px; }
+  .bar div { display: flex; align-items: center; padding-left: 0.6rem; color: #fff; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+  .assess-list { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+  .assess-list li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.25rem 1rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .assess-list .w { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.6rem; font-stretch: 110%; line-height: 1.1; }
+  .assess-list h3 { margin: 0 0 0.25rem; }
+  .assess-list p { margin: 0; color: var(--muted); }
+
+  /* Getting ready */
+  .steps { margin: 0 0 1.5rem; padding-left: 1.4rem; max-width: 70ch; }
+  .steps li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; font-size: 0.98rem; }
+  th, td { text-align: left; padding: 0.7rem 0.8rem 0.7rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Archivo", sans-serif; font-weight: 700; }
+
+  footer { padding: 3rem 0 4rem; color: var(--muted); font-size: 0.95rem; }
+  footer p { max-width: 80ch; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1><span class="code">ENV527</span>Earth Observation Data Programming</h1>
+    <p class="lede">Learn Python from scratch and use it to turn satellite data into answers about the Northern Territory.</p>
+    <ul class="facts">
+      <li><strong>8–19 Nov 2027</strong><span>10-day intensive</span></li>
+      <li><strong>No coding needed</strong><span>Python from first principles</span></li>
+      <li><strong>Free, open data</strong><span>Sentinel-2, Landsat, Digital Earth Australia</span></li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/padiketeku/Earth-Observation-Data-Programming/blob/main/docs/ENV527_2027_Unit_Plan_v3.md">Read the full unit plan</a>
+      <a class="btn ghost" href="#get-ready">Get ready for Day 1</a>
+    </div>
+    <p class="draft">Draft for the November 2027 offering. Details may change before the unit starts. The unit outline on Learnline is the official record of assessment requirements and due dates.</p>
+  </div>
+</header>
+
+<main>
+  <section id="welcome">
+    <div class="wrap split">
+      <h2>Welcome</h2>
+      <div>
+        <p>Every few days, satellites photograph every corner of the Northern Territory. That record holds answers to real questions: where fire has burnt, how vegetation is changing, and what is happening to the country we manage. In ENV527 you will learn to find those answers yourself, with code.</p>
+        <p>You don't need any programming experience. We start with the basics of Python and, over ten days, build up to the tools professional Earth observation analysts use today: cloud-optimised imagery, STAC catalogues, scalable processing and machine learning. You will work in the cloud on Digital Earth Australia's platform, with free and open data, so everything you learn is yours to keep using after the unit.</p>
+        <p>Every day is hands-on. You get working scripts, change them, extend them, and by the second week you are designing your own analysis of an NT site. You finish by presenting an academic poster on a project you chose, backed by a GitHub repository that shows employers exactly what you can do.</p>
+        <p>If you want skills that are in demand across environmental science, geospatial science and sustainability, this unit is a strong place to start. I look forward to working with you in November.</p>
+        <p class="signoff">Dr Richard Crabbe, Unit Coordinator, Senior Lecturer in Remote Sensing, Charles Darwin University</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="wrap split">
+      <h2>What you will be able to do</h2>
+      <ol class="outcomes">
+        <li data-lo="LO1">Evaluate the characteristics, quality, and computational challenges of large-scale environmental and Earth observation datasets.</li>
+        <li data-lo="LO2">Critically evaluate the performance, uncertainty, and limitations of advanced predictive models for complex environmental systems.</li>
+        <li data-lo="LO3">Design, implement and evaluate computational solutions for processing and analysing complex environmental datasets.</li>
+        <li data-lo="LO4">Interpret and communicate complex environmental data insights clearly, persuasively, and appropriately to diverse technical and non-technical audiences.</li>
+        <li data-lo="LO5">Work independently and collaboratively to manage and deliver complex analytical tasks and projects.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ten-days">
+    <div class="wrap">
+      <h2>Ten days, from first script to your own analysis</h2>
+      <p>Each day runs 9:00–4:30. Mornings introduce the day's ideas with live coding; afternoons are hands-on practicals in pairs, using NT data. Every notebook has core, intermediate and extension challenges, so you can go further when you are ready.</p>
+      <div class="weeks">
+        <div class="week">
+          <h3>Week 1: Python foundations to geospatial Python</h3>
+          <ol class="days">
+            <li><span class="d">1</span><span class="date">Mon 8 Nov</span><span class="t">Python foundations</span><span class="x">Functions, errors and debugging. The final project brief is released.</span></li>
+            <li><span class="d">2</span><span class="date">Tue 9 Nov</span><span class="t">NumPy and pandas</span><span class="x">Arrays as images; Darwin rainfall and field-plot data.</span></li>
+            <li><span class="d">3</span><span class="date">Wed 10 Nov</span><span class="t">Vector data</span><span class="x">geopandas with NT boundaries, roads and fire scars.</span></li>
+            <li><span class="d">4</span><span class="date">Thu 11 Nov</span><span class="t">Rasters and COGs</span><span class="x">Read just the pixels you need from cloud-optimised imagery.</span></li>
+            <li class="assess"><span class="d">5</span><span class="date">Fri 12 Nov</span><span class="t">STAC search</span><span class="x">Find Sentinel-2 imagery for your own site. AT1 reflection in class.</span></li>
+          </ol>
+        </div>
+        <div class="week">
+          <h3>Week 2: analysis, modelling and delivery</h3>
+          <ol class="days" start="6">
+            <li><span class="d">6</span><span class="date">Mon 15 Nov</span><span class="t">Time series at scale</span><span class="x">Cloud masking, chunked processing and fire scars through time.</span></li>
+            <li><span class="d">7</span><span class="date">Tue 16 Nov</span><span class="t">Classification</span><span class="x">Map land cover with a random forest.</span></li>
+            <li><span class="d">8</span><span class="date">Wed 17 Nov</span><span class="t">Accuracy and Git</span><span class="x">Confusion matrices, uncertainty, and reviewing a partner's code on GitHub.</span></li>
+            <li class="assess"><span class="d">9</span><span class="date">Thu 18 Nov</span><span class="t">Project proposals</span><span class="x">Present your final project idea (AT2).</span></li>
+            <li class="assess"><span class="d">10</span><span class="date">Fri 19 Nov</span><span class="t">Report and studio</span><span class="x">Draft your AT3 report; practise your poster talk.</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="key"><i style="background:var(--savanna)"></i>Teaching day <i style="background:var(--laterite); margin-left:1.25rem"></i>Includes assessment</p>
+    </div>
+  </section>
+
+  <section id="assessment">
+    <div class="wrap split">
+      <h2>Assessment</h2>
+      <div>
+        <p>Four individual items, each built on your own data, site or question.</p>
+        <div class="bar" role="img" aria-label="Assessment weights: AT1 10 percent, AT2 20 percent, AT3 20 percent, AT4 50 percent">
+          <div style="flex:10; background:var(--spinifex); color:var(--ash)">10%</div>
+          <div style="flex:20; background:var(--savanna)">20%</div>
+          <div style="flex:20; background:var(--billabong)">20%</div>
+          <div style="flex:50; background:var(--laterite)">50%</div>
+        </div>
+        <ol class="assess-list">
+          <li><span class="w" style="color:#8a7420">10%</span><div><h3>AT1 Written reflection (700 words)</h3><p>Fri 12 Nov, written in class, on your own results from Week 1.</p></div></li>
+          <li><span class="w" style="color:var(--savanna)">20%</span><div><h3>AT2 Project proposal presentation (5 minutes)</h3><p>Thu 18 Nov, with questions afterwards.</p></div></li>
+          <li><span class="w" style="color:var(--billabong)">20%</span><div><h3>AT3 Scientific report (1,500 words)</h3><p>On the classification of your assigned site. Drafted in class on Day 10; due Mon 22 Nov.</p></div></li>
+          <li><span class="w" style="color:var(--laterite)">50%</span><div><h3>AT4 Final project: academic poster presentation (15 minutes)</h3><p>Poster and code repository due Fri 26 Nov; you talk through your poster in the following week.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="wrap split">
+      <h2>Using generative AI</h2>
+      <div>
+        <p>CDU policy applies to every assessment item: output from an AI language model is not treated as your own work. Any output text you use must be quoted in italics and referenced, and any ideas you paraphrase must be referenced (AI model or chatbot name, developer or organisation, date accessed).</p>
+        <p>AT1 is written in class without AI tools. In your code, mark anything generated or substantially changed by an AI tool with a comment naming the tool, its developer and the date. You should be able to explain all the code you submit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="get-ready">
+    <div class="wrap split">
+      <h2>Get ready for Day 1</h2>
+      <div>
+        <p>About 8–10 hours of pre-work is released three weeks before the intensive. It is required but not graded.</p>
+        <ol class="steps">
+          <li>Set up your computing platform and run the check notebook, <code>00_check_environment.ipynb</code>.</li>
+          <li>Work through Python basics notebooks 1–4: data types, lists and dictionaries, loops and conditionals, and functions.</li>
+          <li>Read the set material on Cloud-Optimized GeoTIFFs and STAC.</li>
+          <li>Take the short diagnostic quiz, so we know where to help on Day 1.</li>
+        </ol>
+        <table>
+          <thead><tr><th>Platform</th><th>What you need</th><th>Use it as</th></tr></thead>
+          <tbody>
+            <tr><td>DEA Sandbox (Geoscience Australia)</td><td>A browser, your CDU email and a mobile phone for login codes</td><td>Your main platform</td></tr>
+            <tr><td>Google Colab</td><td>A browser and a Google account</td><td>Backup</td></tr>
+            <tr><td>Your own laptop</td><td>Windows or macOS, 8 GB RAM or more</td><td>Optional offline backup</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1.25rem">Step-by-step instructions are in the <a href="https://github.com/padiketeku/Earth-Observation-Data-Programming/tree/main/setup">setup guide</a>. No suitable laptop? Contact the unit coordinator before 8 November to arrange a CDU loan laptop.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>ENV527 Earth Observation Data Programming, Charles Darwin University. Unit coordinator: Dr Richard Crabbe.</p>
+    <p>Course materials: <a href="https://github.com/padiketeku/Earth-Observation-Data-Programming">GitHub repository</a>. This page describes the planned November 2027 offering and may change; the unit outline on Learnline is the official record.</p>
+  </div>
+</footer>
+
+<script>
+  // Build the hero mosaic: each column is a 'pixel' strip; colour follows a smooth
+  // NDVI-like field (bare red earth → savanna → dense green), revealed once on load.
+  (function () {
+    var el = document.getElementById('mosaic');
+    if (!el) return;
+    var cols = window.innerWidth < 600 ? 24 : 48, rows = 6;
+    el.style.setProperty('--cols', cols);
+    var ramp = ['#7a3a16', '#9c4a1a', '#b9783a', '#c2a83e', '#8f9a45', '#5f8040', '#3f6b3a', '#2e5430'];
+    function v(x, y) {
+      var s = Math.sin(x * 0.23) + Math.cos(y * 0.9 + x * 0.07) + Math.sin((x + y * 3) * 0.11);
+      return Math.max(0, Math.min(ramp.length - 1, Math.round((s + 3) / 6 * (ramp.length - 1))));
+    }
+    var cells = [];
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var s = document.createElement('span');
+        s.dataset.c = ramp[v(x, y)];
+        s.dataset.d = x;
+        el.appendChild(s);
+        cells.push(s);
+      }
+    }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cells.forEach(function (s) {
+      if (reduce) { s.style.backgroundColor = s.dataset.c; return; }
+      setTimeout(function () { s.style.backgroundColor = s.dataset.c; }, 250 + s.dataset.d * 28);
+    });
+  })();
+</script>
+</body>
+</html>
