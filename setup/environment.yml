@@ -1,0 +1,31 @@
+# ENV527 Earth Observation Data Programming – course environment
+# Used for the "own laptop" option. The DEA Sandbox and Google Colab do not need this file.
+# Create:   mamba env create -f environment.yml
+# Activate: mamba activate env527
+# Versions will be pinned once all notebooks have been tested for the 2027 offering.
+name: env527
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - jupyterlab
+  - ipykernel
+  - numpy
+  - pandas
+  - geopandas
+  - shapely
+  - pyproj
+  - rasterio
+  - rioxarray
+  - xarray
+  - dask
+  - distributed
+  - pystac-client
+  - odc-stac
+  - scikit-learn
+  - matplotlib
+  - zarr
+  - pyarrow
+  - python-duckdb
+  - psutil
+  - git
