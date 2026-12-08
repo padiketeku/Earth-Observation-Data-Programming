@@ -14,7 +14,7 @@ Whatever you choose, run `00_check_environment.ipynb` before Day 1. If the last 
 
 ## Option 1: DEA Sandbox (main platform)
 
-Your unit coordinator registers the class with Geoscience Australia before the unit starts, so you can sign up without individual approval. Details and the sign-up date are announced on Blackboard Ultra.
+Your unit coordinator registers the class with Geoscience Australia before the unit starts, so you can sign up without individual approval. Details and the sign-up date are announced on Learnline.
 
 1. Go to the DEA Sandbox at <https://app.sandbox.dea.ga.gov.au>.
 2. Click **Login or Sign up**, then **Sign up**.
