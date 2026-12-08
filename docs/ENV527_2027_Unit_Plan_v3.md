@@ -1,6 +1,6 @@
 # ENV527 Earth Observation Data Programming – 2027 Unit Plan
 
-> **Draft for the November 2027 offering.** Details may change before the unit starts. The unit outline on Blackboard Ultra is the official record of assessment requirements and due dates.
+> **Draft for the November 2027 offering.** Details may change before the unit starts. The unit outline on Learnline is the official record of assessment requirements and due dates.
 
 ## Welcome to ENV527
 
@@ -280,7 +280,7 @@ All data and software are free and open, so no student needs a commercial accoun
 | Extension libraries | zarr, pyarrow (GeoParquet), duckdb |
 | Environment | Main: DEA Sandbox (2 cores, 16 GB RAM). Backup: Google Colab. Optional: own laptop with the course environment file (Miniforge) |
 | Laptop access | Students bring their own laptops. Those without a suitable laptop arrange a CDU loan laptop before 8 Nov |
-| Version control | GitHub (Classroom or organisation), used for AT3 and AT4; learning materials are also in the unit's public repo as an alternative to Blackboard Ultra |
+| Version control | GitHub (Classroom or organisation), used for AT3 and AT4; learning materials are also in the unit's public repo as an alternative to Learnline |
 | Course data | NT boundaries, roads, fire scars, field plots, validation points and a Darwin station climate CSV, prepared in advance |
 
 ## Platform setup and memory design
