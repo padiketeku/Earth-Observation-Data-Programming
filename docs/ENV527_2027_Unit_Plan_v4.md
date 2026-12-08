@@ -63,6 +63,39 @@ Students complete about 8–10 hours of pre-work, released three weeks before th
 
 Students follow the setup guide (LAPTOP_SETUP.md in the course repo). Students without a suitable laptop arrange a CDU loan laptop before 8 Nov.
 
+## Laptop requirements
+
+Students bring a Windows or Mac laptop. The heavy computing runs in the cloud (DEA Sandbox or Colab), so a modest laptop is enough; more power is needed only for the optional own-laptop install.
+
+**Minimum to take the unit (browser-based: DEA Sandbox or Colab)**
+
+| Component | Minimum | Recommended |
+| --- | --- | --- |
+| Operating system | Windows 11, or a macOS version that still receives browser updates | Up to date |
+| Processor | Any 64-bit dual-core from about the last 6–7 years | Quad-core |
+| Memory (RAM) | 4 GB | 8 GB |
+| Screen | 13-inch, 1366 × 768 | 1920 × 1080, so code and plots fit side by side |
+| Browser | Current Chrome, Edge, Firefox or Safari | Chrome or Edge |
+| Internet | Stable broadband | A reliable connection for streaming imagery |
+| Other | Webcam and microphone (online AT1 supervision and Teams presentations); a mobile phone (DEA Sandbox login codes) | |
+
+**Optional own-laptop install**
+
+| Component | Minimum | Recommended |
+| --- | --- | --- |
+| Operating system | 64-bit Windows 10/11, or macOS (Intel or Apple Silicon) | Windows 11 or recent macOS |
+| Memory (RAM) | 8 GB | 16 GB |
+| Free disk space | 10 GB (environment and course data) | 20 GB, on an SSD |
+| Permissions | Able to install software for your own user account | |
+
+**Points for students**
+
+- **Windows 10:** Microsoft stopped security updates in October 2025. It still runs the browser platforms, but Windows 11 is the safer choice.
+- **iPads and tablets:** Colab and the Sandbox open in a browser, but coding all day without a proper keyboard and screen is hard. A laptop is strongly recommended.
+- **Chromebooks:** these work for the DEA Sandbox and Colab, but not for the own-laptop install.
+- **Work laptops:** these often block software installs or GitHub, so check before the unit starts.
+- **No suitable laptop:** contact the unit coordinator before 8 November to arrange a CDU loan laptop.
+
 ## Daily timetable
 
 Each day pairs a concept session with hands-on practice. Heavier theory sits in the morning.
