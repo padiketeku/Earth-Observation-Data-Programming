@@ -1,6 +1,18 @@
 # ENV527 Earth Observation Data Programming – 2027 Unit Plan
 
-> **Draft for the November 2027 offering.** Details may change before the unit starts. The unit outline on Blackboard Ultra is the official record of assessment requirements and due dates.
+> **Draft for the November 2027 offering.** Details may change before the unit starts. The unit outline on Learnline is the official record of assessment requirements and due dates.
+
+## Welcome to ENV527
+
+Every few days, satellites photograph every corner of the Northern Territory. That record holds answers to real questions: where fire has burnt, how vegetation is changing, and what is happening to the country we manage. In ENV527 you will learn to find those answers yourself, with code.
+
+You don't need any programming experience. We start with the basics of Python and, over ten days, build up to the tools professional Earth observation analysts use today: cloud-optimised imagery, STAC catalogues, scalable processing and machine learning. You will work in the cloud on Digital Earth Australia's platform, with free and open data, so everything you learn is yours to keep using after the unit.
+
+Every day is hands-on. You get working scripts, change them, extend them, and by the second week you are designing your own analysis of an NT site. You finish by presenting an academic poster on a project you chose, backed by a GitHub repository that shows employers exactly what you can do.
+
+If you want skills that are in demand across environmental science, geospatial science and sustainability, this unit is a strong place to start. I look forward to working with you in November.
+
+**Dr Richard Crabbe**, Unit Coordinator, Senior Lecturer in Remote Sensing
 
 ## Overview
 
@@ -14,9 +26,17 @@ ENV527 runs in 2027 as a 10-day intensive (Mon 8 Nov to Fri 19 Nov), with requir
 | Platform | Python in Jupyter, with the DEA Sandbox as the main platform, Google Colab as backup and students' own laptops as an optional third choice |
 | Teaching approach | Pre-prepared scripts with challenge questions, following a use–modify–create progression |
 
-**Why cloud-native.** EO archives are now too large to download and process locally. Open formats and standards such as Cloud-Optimized GeoTIFF (COG), SpatioTemporal Asset Catalogs (STAC), Zarr and GeoParquet let analysts read only the data they need over HTTPS. The Cloud-Native Geospatial Forum (CNG) promotes these practices on a vendor-neutral basis. Teaching them in ENV527 gives students platform-independent skills that complement the Google Earth Engine work in ENV306/506.
+**Why cloud-native.** EO archives are now too large to download and process locally. Open formats and standards such as Cloud-Optimized GeoTIFF (COG), SpatioTemporal Asset Catalogs (STAC), Zarr and GeoParquet let analysts read only the data they need over HTTPS. The Cloud-Native Geospatial Forum (CNG) promotes these practices on a vendor-neutral basis. ENV527 teaches them entirely in Python, giving students platform-independent skills.
 
 **Teaching approach.** Each day students receive working scripts. Challenge questions at three levels (core, intermediate, extension) require them to modify and then extend the scripts. Students move from using code (Days 1–4), to extending it (Days 5–8), to designing their own pipeline (Day 9 and the final project). This approach draws on the worked-example effect from cognitive load theory and on the PRIMM approach to teaching programming.
+
+## Unit description
+
+> Turn satellite data into answers for environmental management. In this intensive unit, you will learn to program in Python from first principles and use it to analyse Earth observation data at scale, from Sentinel-2 and Landsat imagery to climate and field records, with a focus on the Northern Territory.
+>
+> You will work with the cloud-native tools now used across the Earth observation sector: Cloud-Optimized GeoTIFFs, STAC catalogues and Digital Earth Australia, with imagery streamed from Amazon Web Services. You will build reproducible workflows that read only the data you need, track fire and vegetation change through time, and classify land cover with machine learning, evaluating accuracy and uncertainty as you go. Everything is done in Python, and you will use Git and GitHub to manage your code and collaborate with peers.
+>
+> On completion, you will be able to design, implement and evaluate computational workflows for large environmental datasets, judge data quality and model uncertainty, and communicate your findings to technical and non-technical audiences. You will finish with an academic poster on your own project and a GitHub portfolio to show employers. No programming experience is needed; introductory remote sensing and GIS knowledge is assumed.
 
 ## Learning outcomes and alignment
 
@@ -38,7 +58,7 @@ Students complete about 8–10 hours of pre-work, released three weeks before th
 | --- | --- | --- |
 | Sign up to the DEA Sandbox (or open Colab) and run the check notebook, 00_check_environment.ipynb. The own-laptop install is optional | 1 h | Day 1 starts with working software on every machine |
 | Python basics notebooks 1–4: variables and data types; lists and dictionaries; loops and conditionals; functions | 5–6 h | Shared starting point in core syntax |
-| Selected Cloud-Native Geospatial 101 material (thriveGEO/CNG) or set readings on COG and STAC | 1–2 h | Concepts for Days 4–5 |
+| Set readings on COG and STAC, chosen from the Cloud-Native Geospatial Forum's free online material (cloudnativegeo.org) | 1–2 h | Concepts for Days 4–5 |
 | Ungraded diagnostic quiz | 30 min | Identifies students who need support on Day 1 |
 
 Students follow the setup guide (LAPTOP_SETUP.md in the course repo). Students without a suitable laptop arrange a CDU loan laptop before 8 Nov.
@@ -135,7 +155,6 @@ Each day has a pre-prepared notebook with challenge questions at three levels. S
 
 - Morning: students finalise their AT4 project question (the brief is released on Day 1) and prepare the AT2 proposal, with consultations.
 - 1:30–4:30: **AT2 proposal presentations** (5 minutes plus 3–5 minutes of questions each). Once their question is approved, students set up the project repo and make a first commit.
-- Brief GEE comparison discussion: what changes when the same workflow runs on an open stack.
 
 **Day 10 (Fri 19 Nov): AT3 drafting and project studio.** LO3, LO4, LO5.
 
@@ -211,7 +230,21 @@ Students produce an academic poster on their final project and talk it through.
 | Process evidence | Own notebooks | No | Checkpoints and version history | Git commits from Day 9 |
 | Live explanation of own work | No | Questions | No | Questions on own data, methods and code |
 
-Suspected misconduct, such as near-identical submissions, is referred to the Academic Integrity process, with the evidence above (supervised work, checkpoints, version history, Git commits and the recorded AT4 presentation). Outside AT1, students may use generative AI for debugging if they declare it, in line with CDU's AI-use statement.
+Suspected misconduct, such as near-identical submissions, is referred to the Academic Integrity process, with the evidence above (supervised work, checkpoints, version history, Git commits and the recorded AT4 presentation). Use of generative AI follows the CDU policy below.
+
+### Use of generative AI
+
+CDU policy on referencing the output of artificial intelligence language models applies to every assessment item in this unit. Output text of an AI language model (such as a chatbot) is not treated as the student's own work.
+
+- **Quoted output:** any output text used must be quoted in italics and referenced (AI language model or chatbot name, developer or organisation, date accessed).
+- **Paraphrased ideas:** any output ideas used and paraphrased must be referenced in the same way.
+- **Prescribed use:** where the lecturer prescribes AI output as an integral part of an assessment item, it must be referenced in the same way.
+
+How this applies in ENV527:
+
+- **AT1:** generative AI tools are not used, because AT1 is written in class under supervision from the student's own notebooks.
+- **AT2, AT3 and AT4:** any AI output text or ideas are quoted or referenced as above.
+- **Code:** any code generated or substantially changed by an AI tool is marked with a comment that names the tool, its developer and the date accessed. Students must be able to explain all code they submit, including any AI-assisted code, in the AT4 questions.
 
 ## AT4 poster rubric
 
@@ -247,8 +280,8 @@ All data and software are free and open, so no student needs a commercial accoun
 | Extension libraries | zarr, pyarrow (GeoParquet), duckdb |
 | Environment | Main: DEA Sandbox (2 cores, 16 GB RAM). Backup: Google Colab. Optional: own laptop with the course environment file (Miniforge) |
 | Laptop access | Students bring their own laptops. Those without a suitable laptop arrange a CDU loan laptop before 8 Nov |
-| Version control | GitHub (Classroom or organisation), used for AT3 and AT4; learning materials are also in the unit's public repo as an alternative to Blackboard Ultra |
-| Course data | NT boundaries, fire scars, field plots and validation points, prepared in advance |
+| Version control | GitHub (Classroom or organisation), used for AT3 and AT4; learning materials are also in the unit's public repo as an alternative to Learnline |
+| Course data | NT boundaries, roads, fire scars, field plots, validation points and a Darwin station climate CSV, prepared in advance |
 
 ## Platform setup and memory design
 
